@@ -1,0 +1,98 @@
+{
+  "id": "space",
+  "name": "Space",
+  "description": "A gentle adventure among the stars",
+  "age_band": "3-5",
+  "inputs": [
+    { "key": "character_name", "label": "Astronaut Name", "default": "Star", "max_len": 20 },
+    { "key": "color",          "label": "Rocket Color",   "default": "silver", "max_len": 16 },
+    { "key": "friend_name",    "label": "Space Friend",   "default": "Moon Bunny", "max_len": 20 },
+    { "key": "planet_name",    "label": "Planet Name",    "default": "Lumina", "max_len": 20, "optional": true }
+  ],
+  "scenes": [
+    {
+      "scene_id": 1,
+      "text": "{{character_name}} floated up to a {{color}} rocket. {{friend_name}} waved from the window. The stars twinkled softly.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "1a",
+          "text": "Climb aboard",
+          "tag": "brave",
+          "consequence": "The hatch clicked open. {{friend_name}} helped you in.",
+          "next_scene": 2
+        },
+        {
+          "choice_id": "1b",
+          "text": "Peek inside first",
+          "tag": "careful",
+          "consequence": "You saw soft cushions and a tiny porthole. It looked cozy.",
+          "next_scene": 2
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "text": "The rocket flew past five shining stars. {{planet_name}} waited ahead, round and glowing.",
+      "educational_moment": {
+        "type": "count",
+        "prompt": "Count the stars with your finger: 1, 2, 3, 4, 5.",
+        "duration_hint": "15-20 seconds"
+      },
+      "choices": [
+        {
+          "choice_id": "2a",
+          "text": "Land on {{planet_name}}",
+          "tag": "explore",
+          "consequence": "The ground was soft like sand. Everything sparkled.",
+          "next_scene": 3
+        },
+        {
+          "choice_id": "2b",
+          "text": "Float beside the stars",
+          "tag": "wonder",
+          "consequence": "A star shimmered close. It felt warm and quiet.",
+          "next_scene": 3
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "text": "{{friend_name}} found a moon rock shaped like a heart. They placed it in your hand.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "3a",
+          "text": "Keep it safe",
+          "tag": "caring",
+          "consequence": "You tucked it into your pocket. It stayed warm all the way home.",
+          "next_scene": "ending"
+        },
+        {
+          "choice_id": "3b",
+          "text": "Leave it for others",
+          "tag": "sharing",
+          "consequence": "You set it back on the ground. Someone else would find it tomorrow.",
+          "next_scene": "ending"
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "base_text": "{{character_name}} and {{friend_name}} flew home through the quiet night. The stars watched over you all the way.",
+    "reflections": [
+      { "if_any_tags": ["brave"],   "text": "{{character_name}} smiled, remembering how you stepped right in." },
+      { "if_any_tags": ["careful"], "text": "Taking a slow look made everything feel safe." },
+      { "if_any_tags": ["explore"], "text": "The sparkly ground of {{planet_name}} stayed in your memory." },
+      { "if_any_tags": ["wonder"],  "text": "The warm star light followed you home." },
+      { "if_any_tags": ["caring"],  "text": "The moon rock was still warm in your pocket." },
+      { "if_any_tags": ["sharing"], "text": "Leaving a gift for someone you'd never meet felt quietly kind." }
+    ],
+    "closing_variants": [
+      "In bed, {{character_name}} looked up at the ceiling and saw the stars.",
+      "The night felt wide and soft.",
+      "Your adventure ended with a gentle drift to sleep."
+    ],
+    "educational_recap": null
+  }
+}

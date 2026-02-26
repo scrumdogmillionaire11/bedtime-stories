@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ theme.name }} — Scene {{ scene.scene_id }}{% endblock %}
+
+{% block content %}
+<div class="progress">
+  {% if progress_scene == 1 %}• ○ ○{% elif progress_scene == 2 %}○ • ○{% else %}○ ○ •{% endif %}
+</div>
+
+<h1>{{ theme.name }}</h1>
+
+<div class="illustration-frame">
+  Illustration
+</div>
+
+<div class="story-text">
+  {{ scene_text }}
+</div>
+
+{% if scene.educational_moment %}
+<div class="edu-prompt">
+  <p>{{ scene.educational_moment.prompt }}</p>
+</div>
+{% endif %}
+
+<div class="choices">
+  {% for choice in choices %}
+  <form method="POST" action="/theme/{{ theme_id }}/scene/{{ scene.scene_id }}">
+    <input type="hidden" name="choice_id" value="{{ choice.choice_id }}">
+    <button type="submit" class="choice-button">
+      {{ choice.text }}
+    </button>
+  </form>
+  {% endfor %}
+</div>
+
+{% endblock %}

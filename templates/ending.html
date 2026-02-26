@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}The End — {{ theme.name }}{% endblock %}
+
+{% block content %}
+<h1>The End</h1>
+
+<div class="illustration-frame">
+  Illustration
+</div>
+
+<div class="ending-text">
+  {{ base_text }}
+</div>
+
+{% if reflections %}
+<div class="reflections">
+  {% for reflection in reflections %}
+  <div class="reflection-line">{{ reflection }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="closing-line">
+  {{ closing }}
+</div>
+
+<div class="button-group">
+  <form method="GET" action="/theme/{{ theme_id }}/start" style="flex: 1;">
+    <button type="submit" class="btn-primary" style="width: 100%;">Read Again</button>
+  </form>
+  <form method="GET" action="/" style="flex: 1;">
+    <button type="submit" class="btn-secondary" style="width: 100%;">Pick New Theme</button>
+  </form>
+</div>
+
+{% endblock %}

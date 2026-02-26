@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Tonight's Story{% endblock %}
+
+{% block content %}
+<h1>Tonight's Story</h1>
+
+<div class="theme-grid">
+  {% for theme in themes %}
+  <a href="/theme/{{ theme.id }}/start" class="theme-card">
+    <h3>{{ theme.name }}</h3>
+    <p>A cozy adventure</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

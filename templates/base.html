@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bedtime Stories — Interactive stories for ages 3-5">
+  <title>{% block title %}Bedtime Stories{% endblock %}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Quicksand:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    {% block content %}{% endblock %}
+    
+    {% if show_co_read_guidance %}
+    <footer class="co-read-guidance">
+      📖 Read slowly. Pause after each sentence.
+    </footer>
+    {% endif %}
+  </main>
+</body>
+</html>

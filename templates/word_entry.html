@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Word Entry — {{ theme.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ theme.name }}</h1>
+<p class="helper-text">Type a name.</p>
+
+<form method="POST" action="/theme/{{ theme_id }}/start">
+  {% for inp in theme.inputs %}
+  <div class="form-group">
+    <label for="{{ inp.key }}">{{ inp.label }}</label>
+    <input 
+      type="text" 
+      id="{{ inp.key }}" 
+      name="{{ inp.key }}" 
+      maxlength="{{ inp.max_len }}" 
+      placeholder="{{ inp.default }}"
+      {% if not inp.get('optional', False) %}required{% endif %}
+    >
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn-primary">Start Story</button>
+</form>
+{% endblock %}

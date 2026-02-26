@@ -1,0 +1,96 @@
+{
+  "id": "forest",
+  "name": "Forest",
+  "description": "A gentle woodland adventure",
+  "age_band": "3-5",
+  "inputs": [
+    { "key": "character_name", "label": "Character Name", "default": "Friend", "max_len": 20 },
+    { "key": "color", "label": "Color", "default": "golden", "max_len": 16 },
+    { "key": "friend_name", "label": "Friend", "default": "Bunny", "max_len": 20 },
+    { "key": "power", "label": "Special Power", "default": "super listening", "max_len": 24, "optional": true }
+  ],
+  "scenes": [
+    {
+      "scene_id": 1,
+      "text": "{{character_name}} tiptoed into the quiet forest. A small {{friend_name}} was stuck behind a log. The leaves rustled softly.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "1a",
+          "text": "Help {{friend_name}} now",
+          "tag": "helping",
+          "consequence": "{{friend_name}} scooted closer. You both felt steadier.",
+          "next_scene": 2
+        },
+        {
+          "choice_id": "1b",
+          "text": "Look around first",
+          "tag": "explore",
+          "consequence": "You found three smooth sticks. {{friend_name}} watched closely.",
+          "next_scene": 2
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "text": "A little bridge waited ahead. On the other side, a {{color}} bird sang a tiny song.",
+      "educational_moment": {
+        "type": "count",
+        "prompt": "Count three bird notes together: 1, 2, 3.",
+        "duration_hint": "15-20 seconds"
+      },
+      "choices": [
+        {
+          "choice_id": "2a",
+          "text": "Cross slowly",
+          "tag": "careful",
+          "consequence": "Step… step… the bridge felt strong under your feet.",
+          "next_scene": 3
+        },
+        {
+          "choice_id": "2b",
+          "text": "Sing with the bird",
+          "tag": "playful",
+          "consequence": "The bird sang back, louder and brighter.",
+          "next_scene": 3
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "text": "In a sunny clearing, the biggest tree held a cozy nest made of soft moss.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "3a",
+          "text": "Rest in the nest",
+          "tag": "rest",
+          "consequence": "Everything felt warm and quiet for a moment.",
+          "next_scene": "ending"
+        },
+        {
+          "choice_id": "3b",
+          "text": "Climb for a view",
+          "tag": "brave",
+          "consequence": "Up high, the forest looked gentle and wide.",
+          "next_scene": "ending"
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "base_text": "{{character_name}} and {{friend_name}} headed home. The forest stayed soft and friendly behind you.",
+    "reflections": [
+      { "if_any_tags": ["helping"], "text": "{{friend_name}} leaned close, happy you helped." },
+      { "if_any_tags": ["playful"], "text": "The bird's song followed you like a lullaby." },
+      { "if_any_tags": ["careful"], "text": "Your slow steps made everything feel safe." },
+      { "if_any_tags": ["brave"], "text": "You felt proud inside, like a warm light." }
+    ],
+    "closing_variants": [
+      "In bed, {{character_name}} smiled at the day.",
+      "Tonight felt cozy and bright.",
+      "Your adventure ended with quiet peace."
+    ],
+    "educational_recap": null
+  }
+}

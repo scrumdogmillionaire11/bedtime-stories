@@ -1,0 +1,98 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "description": "A calm underwater adventure",
+  "age_band": "3-5",
+  "inputs": [
+    { "key": "character_name", "label": "Swimmer's Name", "default": "Wave",   "max_len": 20 },
+    { "key": "color",          "label": "Shell Color",    "default": "pink",   "max_len": 16 },
+    { "key": "friend_name",    "label": "Sea Friend",     "default": "Turtle", "max_len": 20 },
+    { "key": "treasure",       "label": "Treasure",       "default": "a shiny pebble", "max_len": 24, "optional": true }
+  ],
+  "scenes": [
+    {
+      "scene_id": 1,
+      "text": "{{character_name}} dipped their toes into the cool water. {{friend_name}} bobbed to the surface with a wave. Small bubbles rose up.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "1a",
+          "text": "Swim alongside {{friend_name}}",
+          "tag": "together",
+          "consequence": "You matched {{friend_name}}'s slow, steady strokes.",
+          "next_scene": 2
+        },
+        {
+          "choice_id": "1b",
+          "text": "Look under the water first",
+          "tag": "curious",
+          "consequence": "You saw rippled sand and a tiny crab walking by.",
+          "next_scene": 2
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "text": "Three little fish swam past in a row. They were yellow, blue, and {{color}}.",
+      "educational_moment": {
+        "type": "count",
+        "prompt": "Count the fish together: 1, 2, 3.",
+        "duration_hint": "10-15 seconds"
+      },
+      "choices": [
+        {
+          "choice_id": "2a",
+          "text": "Follow the fish",
+          "tag": "playful",
+          "consequence": "They led you to a quiet cove full of soft light.",
+          "next_scene": 3
+        },
+        {
+          "choice_id": "2b",
+          "text": "Let them swim on",
+          "tag": "still",
+          "consequence": "You floated and watched them go. The water held you gently.",
+          "next_scene": 3
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "text": "On the sandy floor, {{character_name}} found {{treasure}} resting beside a {{color}} shell.",
+      "educational_moment": null,
+      "choices": [
+        {
+          "choice_id": "3a",
+          "text": "Bring it to shore",
+          "tag": "keep",
+          "consequence": "You held it all the way back. It felt small and special.",
+          "next_scene": "ending"
+        },
+        {
+          "choice_id": "3b",
+          "text": "Leave it for the sea",
+          "tag": "return",
+          "consequence": "You placed it back gently. The ocean stayed undisturbed.",
+          "next_scene": "ending"
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "base_text": "{{character_name}} and {{friend_name}} swam slowly back to shore. The ocean hummed a soft goodbye.",
+    "reflections": [
+      { "if_any_tags": ["together"], "text": "Swimming beside {{friend_name}} made the water feel less wide." },
+      { "if_any_tags": ["curious"],  "text": "The tiny crab had been there all along, just waiting to be seen." },
+      { "if_any_tags": ["playful"],  "text": "The fish had known where to go the whole time." },
+      { "if_any_tags": ["still"],    "text": "The water held you while you watched, and that was enough." },
+      { "if_any_tags": ["keep"],     "text": "{{treasure}} sat on the windowsill, a quiet piece of the sea." },
+      { "if_any_tags": ["return"],   "text": "Some things belong where they are. That felt right." }
+    ],
+    "closing_variants": [
+      "{{character_name}} could still feel the cool water as they closed their eyes.",
+      "The sound of the ocean was still in your ears.",
+      "Tonight felt as calm as the deep blue sea."
+    ],
+    "educational_recap": null
+  }
+}

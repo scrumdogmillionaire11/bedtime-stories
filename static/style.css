@@ -1,0 +1,333 @@
+/* Bedtime Stories — Design System */
+
+:root {
+  /* Colors */
+  --cream: #F6F0E6;
+  --paper: #FFF8EE;
+  --ink: #2F2A24;
+  --muted-ink: #6E645A;
+  --sage: #A9B9A2;
+  --rose: #D9A9A0;
+  --gold: #E6C788;
+  --sky: #AFC4D6;
+
+  /* Typography */
+  --heading-font: "Quicksand", sans-serif;
+  --body-font: "EB Garamond", serif;
+  
+  /* Spacing */
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 22px;
+  line-height: 1.7;
+  padding: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: var(--space-lg);
+  }
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  line-height: 1.2;
+  margin: var(--space-md) 0 var(--space-sm) 0;
+}
+
+h1 {
+  font-size: 32px;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+p {
+  margin: var(--space-sm) 0;
+}
+
+/* Forms */
+input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: var(--space-md);
+  font-family: var(--body-font);
+  font-size: 22px;
+  border: 1px solid #E5D9C9;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(230, 199, 136, 0.1);
+}
+
+label {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.helper-text {
+  font-size: 16px;
+  color: var(--muted-ink);
+  margin-bottom: var(--space-lg);
+}
+
+/* Buttons */
+button {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: all 200ms ease-out;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #dbb874;
+  transform: scale(1.02);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid #E5D9C9;
+}
+
+.btn-secondary:hover {
+  background-color: #f0eae1;
+}
+
+/* Cards */
+.card {
+  background: var(--paper);
+  border: 1px solid #E5D9C9;
+  border-radius: 16px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  box-shadow: 0 6px 20px rgba(47, 42, 36, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.theme-grid {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.theme-card {
+  flex: 1;
+  min-width: 100%;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 200ms ease-out;
+  padding: var(--space-md);
+  background: var(--paper);
+  border: 2px solid #E5D9C9;
+  border-radius: 16px;
+  text-align: center;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.theme-card:hover {
+  border-color: var(--gold);
+  background-color: #fef9f3;
+  transform: scale(1.02);
+}
+
+.theme-card h3 {
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.theme-card p {
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: 16px;
+}
+
+/* Story scene */
+.illustration-frame {
+  width: 100%;
+  height: 200px;
+  margin: var(--space-md) 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(210, 180, 140, 0.1) 0%, rgba(173, 216, 230, 0.1) 100%);
+  border: 1px solid #E5D9C9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-ink);
+  font-size: 14px;
+}
+
+.story-text {
+  line-height: 1.8;
+  margin: var(--space-lg) 0;
+  color: var(--ink);
+}
+
+.choices {
+  margin: var(--space-lg) 0 var(--space-md) 0;
+}
+
+.choice-button {
+  width: 100%;
+  padding: 16px 14px;
+  margin-bottom: var(--space-md);
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 200ms ease-out;
+  min-height: 48px;
+}
+
+.choice-button:hover {
+  background: #9fb4c6;
+  transform: scale(1.02);
+}
+
+.choice-button:active {
+  transform: scale(0.98);
+}
+
+/* Progress indicator */
+.progress {
+  text-align: center;
+  margin: var(--space-md) 0;
+  color: var(--muted-ink);
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+/* Ending */
+.ending-text {
+  font-size: 24px;
+  line-height: 1.8;
+  margin: var(--space-lg) 0;
+}
+
+.reflections {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  background: rgba(230, 199, 136, 0.1);
+  border-radius: 12px;
+  border-left: 4px solid var(--gold);
+}
+
+.reflection-line {
+  margin: var(--space-sm) 0;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.closing-line {
+  margin: var(--space-lg) 0;
+  font-style: italic;
+  color: var(--muted-ink);
+}
+
+/* Footer/guidance */
+.co-read-guidance {
+  font-size: 14px;
+  color: var(--muted-ink);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid #E5D9C9;
+  line-height: 1.6;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Educational moment prompt */
+.edu-prompt {
+  background: rgba(169, 185, 162, 0.15);
+  border-left: 4px solid var(--sage);
+  padding: var(--space-md);
+  border-radius: 8px;
+  margin: var(--space-md) 0;
+  color: var(--ink);
+}
+
+.edu-prompt p {
+  margin: 0;
+}
+
+/* Button group (for replay/new theme) */
+.button-group {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.button-group button {
+  flex: 1;
+  min-width: 150px;
+}
